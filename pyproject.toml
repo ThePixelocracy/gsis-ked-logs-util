@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ked-citizen-data"
+version = "0.1.0"
+description = "Python client for the GSIS/KED citizen-data service (getCitizenData, grId lookup by AFM)."
+readme = "README.md"
+license = "EUPL-1.2"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28"]
+keywords = ["gsis", "ked", "gov.gr", "grid", "afm", "interoperability", "greece"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Greek",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/ThePixelocracy/gsis-ked-logs-util"
+Source = "https://github.com/ThePixelocracy/gsis-ked-logs-util"
+Changelog = "https://github.com/ThePixelocracy/gsis-ked-logs-util/blob/main/CHANGELOG.md"
+Documentation = "https://code.gov.gr/docs/Web%20Services/ked"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ked_citizen_data"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

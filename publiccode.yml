@@ -1,0 +1,72 @@
+# publiccode.yml — https://yml.publiccode.tools/
+# Replace the <...> placeholders before publishing.
+publiccodeYmlVersion: "0.4"
+
+name: ked-citizen-data
+url: "https://github.com/ThePixelocracy/gsis-ked-logs-util"
+releaseDate: "<YYYY-MM-DD>"
+softwareVersion: "0.1.0"
+platforms:
+  - linux
+  - windows
+  - mac
+categories:
+  - identity-management
+  - data-collection
+developmentStatus: beta
+softwareType: library
+
+description:
+  el:
+    shortDescription: >-
+      Βιβλιοθήκη Python για την υπηρεσία στοιχείων πολίτη του ΚΕΔ (getCitizenData, grId).
+    longDescription: >-
+      Client για την υπηρεσία paCitizenDataRestService του ΚΕΔ/ΓΓΠΣ. Με το ΑΦΜ
+      ενός πολίτη επιστρέφει τα στοιχεία του, μαζί με το grId. Στέλνει το
+      υποχρεωτικό auditRecord, ελέγχει το ΑΦΜ, επαναλαμβάνει αποτυχημένες κλήσεις,
+      παρέχει callback για audit trail και δεν γράφει προσωπικά δεδομένα στα logs.
+      Δεν εξαρτάται από κάποιο framework.
+    features:
+      - Κλήση getCitizenData με HTTP Basic auth και auditRecord
+      - Έλεγχος ΑΦΜ
+      - Επανάληψη με exponential backoff
+      - Callback για audit trail
+      - Stub client για tests
+  en:
+    shortDescription: >-
+      Python client for the Greek KED citizen-data service (getCitizenData, grId).
+    longDescription: >-
+      Client for the KED/GSIS paCitizenDataRestService. Given a citizen's AFM it
+      returns their data, including the grId. It sends the mandatory auditRecord,
+      validates the AFM, retries failed calls, offers an audit-trail callback and
+      never logs personal data. It has no framework dependency.
+    features:
+      - getCitizenData call with HTTP Basic auth and auditRecord
+      - AFM validation
+      - Retries with exponential backoff
+      - Audit-trail callback
+      - Stub client for tests
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: "<copyright owner>"
+  repoOwner: "<repository owner>"
+
+maintenance:
+  type: "internal"
+  contacts:
+    - name: "<maintainer>"
+      email: "<maintainer-email>"
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - el
+    - en
+
+dependsOn:
+  open:
+    - name: Python
+      versionMin: "3.9"
+    - name: requests
+      versionMin: "2.28"
