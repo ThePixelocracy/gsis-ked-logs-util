@@ -2,7 +2,7 @@
 # Replace the <...> placeholders before publishing.
 publiccodeYmlVersion: "0.4"
 
-name: ked-citizen-data
+name: gsis-ked-logs-util
 url: "https://github.com/ThePixelocracy/gsis-ked-logs-util"
 releaseDate: "<YYYY-MM-DD>"
 softwareVersion: "0.1.0"

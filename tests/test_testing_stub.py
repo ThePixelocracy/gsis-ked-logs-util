@@ -1,7 +1,7 @@
 import pytest
 
-from ked_citizen_data import KedTimeoutError
-from ked_citizen_data.testing import FAKE_GR_ID, StubKedCitizenDataClient
+from gsis_ked_logs_util import KedTimeoutError
+from gsis_ked_logs_util.testing import FAKE_GR_ID, StubKedCitizenDataClient
 
 
 def test_stub_returns_fake_gr_id_and_records_call():

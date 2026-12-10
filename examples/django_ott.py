@@ -22,7 +22,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from ked_citizen_data import KedCitizenDataClient, KedError
+from gsis_ked_logs_util import KedCitizenDataClient, KedError
 
 # -- models.py ------------------------------------------------------------
 

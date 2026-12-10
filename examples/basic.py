@@ -11,7 +11,7 @@ import logging
 import os
 import sys
 
-from ked_citizen_data import PILOT_BASE_URL, KedCitizenDataClient, KedError
+from gsis_ked_logs_util import PILOT_BASE_URL, KedCitizenDataClient, KedError
 
 logging.basicConfig(level=logging.INFO)
 

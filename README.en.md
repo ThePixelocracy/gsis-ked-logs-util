@@ -1,4 +1,4 @@
-# ked-citizen-data
+# gsis-ked-logs-util
 
 **[Ελληνική έκδοση](README.md)**
 
@@ -22,7 +22,7 @@ Django, Flask, FastAPI or plain scripts.
 - Calls an `on_audit` callback on every call, successful or not, so you can
   keep an audit trail in your own database.
 - Never logs AFMs, credentials or response data.
-- Ships a stub client for tests (`ked_citizen_data.testing`).
+- Ships a stub client for tests (`gsis_ked_logs_util.testing`).
 
 ## Requirements
 
@@ -40,7 +40,7 @@ Django, Flask, FastAPI or plain scripts.
 ## Install
 
 ```bash
-pip install ked-citizen-data   # https://pypi.org/project/ked-citizen-data/
+pip install gsis-ked-logs-util   # https://pypi.org/project/gsis-ked-logs-util/
 # or straight from the repository
 pip install git+https://github.com/ThePixelocracy/gsis-ked-logs-util.git
 ```
@@ -49,7 +49,7 @@ pip install git+https://github.com/ThePixelocracy/gsis-ked-logs-util.git
 
 ```python
 import os
-from ked_citizen_data import KedCitizenDataClient, KedRequestError, PILOT_BASE_URL
+from gsis_ked_logs_util import KedCitizenDataClient, KedRequestError, PILOT_BASE_URL
 
 with KedCitizenDataClient(
     base_url=os.environ.get("KED_BASE_URL", PILOT_BASE_URL),
@@ -93,7 +93,7 @@ that works in production today (`grId`, AFM, AMKA, ID card, ...). Under GDPR
 data minimisation (art. 5(1)(c)), request only what you need:
 
 ```python
-from ked_citizen_data import CitizenDataFlags
+from gsis_ked_logs_util import CitizenDataFlags
 
 result = ked.get_citizen_data(afm, user_ip=ip, flags=CitizenDataFlags.grid_only())
 ```
@@ -162,7 +162,7 @@ pytest
 For your own application's tests:
 
 ```python
-from ked_citizen_data.testing import StubKedCitizenDataClient
+from gsis_ked_logs_util.testing import StubKedCitizenDataClient
 
 stub = StubKedCitizenDataClient(gr_id="0000000")   # or gr_id=None, or error=...
 ```

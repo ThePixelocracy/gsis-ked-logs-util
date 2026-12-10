@@ -3,7 +3,7 @@ requires = ["hatchling>=1.21"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ked-citizen-data"
+name = "gsis-ked-logs-util"
 version = "0.1.0"
 description = "Python client for the GSIS/KED citizen-data service (getCitizenData, grId lookup by AFM)."
 readme = "README.md"
@@ -33,7 +33,7 @@ Documentation = "https://code.gov.gr/docs/Web%20Services/ked"
 test = ["pytest>=7"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ked_citizen_data"]
+packages = ["src/gsis_ked_logs_util"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

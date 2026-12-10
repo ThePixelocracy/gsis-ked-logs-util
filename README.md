@@ -1,4 +1,4 @@
-# ked-citizen-data
+# gsis-ked-logs-util
 
 **[English version](README.en.md)**
 
@@ -23,7 +23,7 @@ scripts.
 - Καλεί ένα callback `on_audit` σε κάθε κλήση, επιτυχή ή αποτυχημένη, ώστε να
   κρατάτε audit trail στη δική σας βάση.
 - Δεν γράφει ποτέ στα logs ΑΦΜ, credentials ή στοιχεία από την απάντηση.
-- Περιλαμβάνει stub client για tests (`ked_citizen_data.testing`).
+- Περιλαμβάνει stub client για tests (`gsis_ked_logs_util.testing`).
 
 ## Προαπαιτούμενα
 
@@ -42,7 +42,7 @@ scripts.
 ## Εγκατάσταση
 
 ```bash
-pip install ked-citizen-data   # https://pypi.org/project/ked-citizen-data/
+pip install gsis-ked-logs-util   # https://pypi.org/project/gsis-ked-logs-util/
 # ή απευθείας από το αποθετήριο
 pip install git+https://github.com/ThePixelocracy/gsis-ked-logs-util.git
 ```
@@ -51,7 +51,7 @@ pip install git+https://github.com/ThePixelocracy/gsis-ked-logs-util.git
 
 ```python
 import os
-from ked_citizen_data import (
+from gsis_ked_logs_util import (
     KedCitizenDataClient,
     KedRequestError,
     PILOT_BASE_URL,
@@ -100,7 +100,7 @@ with KedCitizenDataClient(
 άρθρο 5 παρ. 1 στοιχ. γ), ζητήστε μόνο ό,τι χρειάζεστε:
 
 ```python
-from ked_citizen_data import CitizenDataFlags
+from gsis_ked_logs_util import CitizenDataFlags
 
 result = ked.get_citizen_data(afm, user_ip=ip, flags=CitizenDataFlags.grid_only())
 ```
@@ -171,7 +171,7 @@ pytest
 Για τα tests της δικής σας εφαρμογής:
 
 ```python
-from ked_citizen_data.testing import StubKedCitizenDataClient
+from gsis_ked_logs_util.testing import StubKedCitizenDataClient
 
 stub = StubKedCitizenDataClient(gr_id="0000000")   # ή gr_id=None, ή error=...
 ```

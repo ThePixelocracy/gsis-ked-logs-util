@@ -1,4 +1,4 @@
-"""Exceptions raised by :mod:`ked_citizen_data`."""
+"""Exceptions raised by :mod:`gsis_ked_logs_util`."""
 
 from __future__ import annotations
 

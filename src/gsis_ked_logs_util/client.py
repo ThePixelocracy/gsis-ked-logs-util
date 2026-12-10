@@ -19,7 +19,7 @@ from .exceptions import (
 )
 from .models import AuditEvent, AuditRecord, CitizenDataFlags, CitizenDataResponse
 
-logger = logging.getLogger("ked_citizen_data")
+logger = logging.getLogger("gsis_ked_logs_util")
 
 PILOT_BASE_URL = "https://test.gsis.gr/esbpilot/paCitizenDataRestService"
 PRODUCTION_BASE_URL = "https://ked.gsis.gr/esb/paCitizenDataRestService"

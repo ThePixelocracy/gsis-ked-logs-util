@@ -5,7 +5,7 @@ from unittest import mock
 import pytest
 import requests
 
-from ked_citizen_data import (
+from gsis_ked_logs_util import (
     PILOT_BASE_URL,
     CitizenDataFlags,
     InvalidAfmError,

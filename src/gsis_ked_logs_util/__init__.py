@@ -2,7 +2,7 @@
 
 Typical use::
 
-    from ked_citizen_data import KedCitizenDataClient, PILOT_BASE_URL
+    from gsis_ked_logs_util import KedCitizenDataClient, PILOT_BASE_URL
 
     with KedCitizenDataClient(
         base_url=PILOT_BASE_URL,

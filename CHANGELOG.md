@@ -10,4 +10,4 @@ First public release.
 - AFM validation (`is_valid_afm`, `validate_afm`).
 - `CitizenDataFlags` to choose the requested data groups.
 - `KedServiceError` on a filled `errorRecord`.
-- `ked_citizen_data.testing.StubKedCitizenDataClient` for tests.
+- `gsis_ked_logs_util.testing.StubKedCitizenDataClient` for tests.

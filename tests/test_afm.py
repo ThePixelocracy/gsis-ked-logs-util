@@ -1,6 +1,6 @@
 import pytest
 
-from ked_citizen_data import InvalidAfmError, is_valid_afm, validate_afm
+from gsis_ked_logs_util import InvalidAfmError, is_valid_afm, validate_afm
 
 
 @pytest.mark.parametrize("afm", ["123456783", "090000045", "000000012"])
