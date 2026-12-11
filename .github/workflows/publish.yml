@@ -12,10 +12,15 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        python-version: ["3.9", "3.12", "3.13"]
+        python-version: ["3.12", "3.13"]
+        os: [ubuntu-latest]
+        include:
+          # No Python 3.9 build exists for ubuntu-latest (26.04); test it on 24.04.
+          - python-version: "3.9"
+            os: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,8 +45,9 @@ jobs:
           name: dist
           path: dist/
 
-  # Runs only when a GitHub release is published. Uses PyPI trusted publishing
-  # (OIDC): no API token is stored in the repository.
+  # Runs only when a GitHub release is published. Authenticates with a PyPI
+  # API token stored as the PYPI_ACCESS_TOKEN secret (Settings -> Secrets and
+  # variables -> Actions, or on the "pypi" environment).
   publish:
     if: github.event_name == 'release'
     needs: build
@@ -49,11 +55,11 @@ jobs:
     environment:
       name: pypi
       url: https://pypi.org/project/gsis-ked-logs-util/
-    permissions:
-      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_ACCESS_TOKEN }}
