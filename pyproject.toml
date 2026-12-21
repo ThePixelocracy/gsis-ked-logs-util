@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.21"]
+requires = ["hatchling>=1.21", "hatch-fancy-pypi-readme>=24.1"]
 build-backend = "hatchling.build"
 
 [project]
 name = "gsis-ked-logs-util"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python client for the GSIS/KED citizen-data service (getCitizenData, grId lookup by AFM)."
-readme = "README.md"
+dynamic = ["readme"]
 license = "EUPL-1.2"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
@@ -31,6 +31,55 @@ Documentation = "https://code.gov.gr/docs/Web%20Services/ked"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
+
+# PyPI does not resolve relative links, so the PyPI page holds both READMEs
+# (Greek, then English), examples/django_ott.py and SECURITY.md, and links to
+# those files jump within the page.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+text = "\n\n---\n\n# gsis-ked-logs-util (English)\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.en.md"
+start-after = "# gsis-ked-logs-util\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+text = "\n\n---\n\n# Example: django_ott.py\n\n```python\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "examples/django_ott.py"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+text = "```\n\n---\n\n# Security policy\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "SECURITY.md"
+start-after = "# Ασφάλεια / Security\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(README\.en\.md\)'
+replacement = '](#gsis-ked-logs-util-english)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(README\.md\)'
+replacement = '](#gsis-ked-logs-util)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(LICENSE\)'
+replacement = '](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(examples/django_ott\.py\)'
+replacement = '](#example-django_ottpy)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(SECURITY\.md\)'
+replacement = '](#security-policy)'
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gsis_ked_logs_util"]

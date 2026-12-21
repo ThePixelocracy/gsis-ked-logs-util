@@ -3,10 +3,10 @@
 ## Αναφορά ευπάθειας / Reporting a vulnerability
 
 Μην ανοίγετε δημόσιο issue για ευπάθειες. Στείλτε email στο
-**`<security-contact>`** με περιγραφή και βήματα αναπαραγωγής.
+**`crms-engineering-alerts@thepixelocracy.com`** με περιγραφή και βήματα αναπαραγωγής.
 
 Do not open a public issue for vulnerabilities. Email
-**`<security-contact>`** with a description and steps to reproduce.
+**`crms-engineering-alerts@thepixelocracy.com`** with a description and steps to reproduce.
 
 ## Οδηγίες χρήσης / Safe use
 

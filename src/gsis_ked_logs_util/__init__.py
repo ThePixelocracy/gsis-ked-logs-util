@@ -33,7 +33,7 @@ from .exceptions import (
 )
 from .models import AuditEvent, AuditRecord, CitizenDataFlags, CitizenDataResponse
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CITIZEN_DATA_PATH",
